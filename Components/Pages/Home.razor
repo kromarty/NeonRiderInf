@@ -1,0 +1,21 @@
+﻿@page "/"
+@inject IJSRuntime JS
+
+<div id="neon-app" class="neon-app" aria-live="polite" style="width:100%;height:100%;margin:0;padding:0;overflow:hidden"></div>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                await JS.InvokeVoidAsync("neonRider.init");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error initializing Neon Rider: {ex.Message}");
+            }
+        }
+    }
+}
